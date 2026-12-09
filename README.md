@@ -1,8 +1,9 @@
 # Virtual Crypto Slots
 
 **NEAR Hackathon — Track 09: Games With Real Economies (`games`)**
+**Open Agentic Web Challenge 2027 (Cognizant) — current entry**
 **Solo builder:** Sidney Bohanen, Good Lyfe Consulting, Farmington Hills, Michigan
-**Status:** working demo prototype. **Play tokens only — no real money, no real-money gambling, no licence claim.**
+**Status:** working demo prototype, rebuilt as an open agentic website (Dec 8, 2026). **Play tokens only — no real money, no real-money gambling, no licence claim.**
 
 > Every crypto casino team rebuilds the same hard parts: secure randomness,
 > bet settlement, payout logic, bankroll protection, and NFT minting.
@@ -28,6 +29,25 @@ A playable 3-reel slot game where the economy is the gameplay:
   with an item and it gets cheap. Sell to her, or keep your collectibles.
   **Fast-forward a week** simulates 7 days of NPC trading in a minute,
   so you can watch the economy move without a dev patch.
+
+## Open agentic website (Open Agentic Web Challenge 2027)
+
+The demo is agentified to the Open Agentic Web MVP Profile 0.3: Mara is
+now a discoverable agent, not just an in-app merchant. `app/agent-manifest.json`
+describes the `crypto_slots` network (front agent `mara`, specialist
+`fairness_auditor`), `app/crypto_slots.network.json` is the resolved
+network definition, `app/runtime/runtime.js` runs it in the browser, and
+the "Ask Mara" chat in `app/index.html` is the interface. Nine site
+actions (`app/site-actions.js`) let Mara read live game state, spin, sell
+collectibles, verify spins, and more — irreversible actions ask the
+visitor to confirm first. Inference is publisher-funded Firebase AI Logic
+(Gemini) by default, with optional bring-your-own-key to any
+OpenAI-compatible provider. Other agent sites can discover the network
+through `.well-known/nsdeploy.json` and call its three shared read actions
+through `bridge/`; writes are never shared. Verify it with
+`node scripts/check-conformance.mjs` and
+`node --test tests/agentified.test.mjs`. Submission draft:
+[docs/OPEN-AGENTIC-WEB-SUBMISSION.md](docs/OPEN-AGENTIC-WEB-SUBMISSION.md).
 - **NEAR, invisible in normal play:** demo wallet in one click, no seed
   phrases, no gas prompts in the game loop (per the track prompt).
   The engine is EVM-first and targets **Aurora (EVM on NEAR)**;
@@ -95,6 +115,20 @@ playable HTML5 demo, the Solidity contract, the payout math, and the
 tests. The deck and guide are the disclosed baseline; see
 [docs/FAIRNESS.md](docs/FAIRNESS.md) and the deck at
 `../your_files/Crypto-Slot-Machine-B2B-Lead-Deck.md` (not in this repo).
+
+## What is new for #BuildHybridAI 2026
+
+Mara is now an AI merchant, built with **Firebase AI Logic hybrid inference**
+(`app/ai-merchant.js`, `app/firebase-config.js`, "Ask Mara" UI in
+`app/index.html` / `app/app.js`, setup in `docs/HYBRID-AI.md`). The player
+asks Mara questions about her prices and stock; the app calls
+`getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE })` — Gemini
+Nano on-device in Chrome when available, cloud Gemini otherwise — one
+single-turn `generateContent()` call per question, grounded in the live game
+state. The UI shows which path actually ran. Without a Firebase config the
+feature degrades gracefully and the demo still works. Built during the
+#BuildHybridAI window (Nov 11–30, 2026); the engine, fairness model, and
+Mara's rule-based economy above are the disclosed baseline for this entry.
 
 ## Sources (do not invent beyond these)
 

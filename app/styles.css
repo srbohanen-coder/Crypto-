@@ -17,7 +17,9 @@ h1 { margin: 4px 0; font-size: 1.6rem; }
 @keyframes wobble { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
 .result { text-align: center; min-height: 1.4em; font-weight: 600; }
 .controls { position: sticky; bottom: 0; background: #12081f; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
-button, select { font-size: 1rem; padding: 10px 14px; border-radius: 10px; border: 1px solid #6b4fc4; background: #2a1850; color: #fff; min-height: 44px; }
+button, select, input[type="text"] { font-size: 1rem; padding: 10px 14px; border-radius: 10px; border: 1px solid #6b4fc4; background: #2a1850; color: #fff; min-height: 44px; }
+.ask-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.ask-row input[type="text"] { flex: 1; min-width: 200px; }
 button:active { background: #3d2a6b; }
 .spin { background: #ffd700; color: #111; font-weight: 800; font-size: 1.25rem; padding: 12px 28px; border-color: #ffd700; }
 table { width: 100%; border-collapse: collapse; font-size: .95rem; }

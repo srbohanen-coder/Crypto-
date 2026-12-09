@@ -1,7 +1,3 @@
-node_modules/
-.env
-.env.*
-*.key
-*.pem
-*.secret
-.DS_Store
+# Large media exceeds GitHub file limits; kept locally and in Drive
+# (see docs/media/)
+docs/media/Virtual-Crypto-Slots-Assembled.mp4

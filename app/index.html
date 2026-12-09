@@ -3,19 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Virtual Crypto Slots — NEAR Hackathon Demo</title>
+<title>Virtual Crypto Slots — Open Agentic Web</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js",
+    "firebase/ai": "https://www.gstatic.com/firebasejs/13.3.0/firebase-ai.js",
+    "firebase/app-check": "https://www.gstatic.com/firebasejs/13.3.0/firebase-app-check.js"
+  }
+}
+</script>
 </head>
 <body>
 <main class="app">
   <header>
     <h1>🎰 Virtual Crypto Slots</h1>
-    <p class="tagline">NEAR Hackathon · Track 09 — Games With Real Economies · <strong>Demo only — play tokens, no real money</strong></p>
+    <p class="tagline">Open Agentic Web Challenge · <strong>Demo only — play tokens, no real money</strong></p>
   </header>
 
   <section class="wallet" aria-label="Wallet">
     <span id="walletStatus">Not connected — demo mode</span>
     <button id="connectBtn" type="button">Connect demo wallet</button>
+    <button id="refillBtn" type="button">Refill demo CHIPS (1,000)</button>
     <span class="hint">Demo wallet only (demo-player.testnet). No seed phrase, no keys. Real play would use NEAR Wallet Selector / social login.</span>
   </section>
 
@@ -72,6 +83,14 @@
     <p id="marketLog" class="log" role="status"></p>
     <h3>Your collectibles</h3>
     <div id="inventory"></div>
+    <h3>Ask Mara — AI merchant</h3>
+    <p>Mara now answers questions with on-device AI (Gemini Nano in Chrome) when available, falling back to a cloud Gemini model — Firebase AI Logic hybrid inference. New for #BuildHybridAI 2026. <a href="../docs/HYBRID-AI.md">How it works</a></p>
+    <label class="ask-row">Ask Mara
+      <input id="maraQuestion" type="text" maxlength="280" placeholder="Why is the Golden Reel so cheap right now?">
+    </label>
+    <button id="askMaraBtn" type="button">Ask Mara</button>
+    <p id="maraAnswer" class="log" role="status"></p>
+    <p id="maraSource" class="hint" role="status"></p>
   </section>
 
   <section class="fairness" aria-label="Provably fair">
@@ -82,10 +101,33 @@
     <span id="verifyResult" role="status"></span>
   </section>
 
+  <section class="assistant" aria-label="Ask Mara, the assistant">
+    <h2>💬 Ask Mara — the assistant</h2>
+    <p>Mara can check your balance and her prices, spin, sell collectibles, and verify spins — ask her in plain words. She only knows what this page shows, and she asks you before spending CHIPS or selling anything. Play tokens only, no real money.</p>
+    <p id="assistant-status" class="hint" role="status">Loading the assistant…</p>
+    <div id="agent-chat" class="chat" aria-live="polite"></div>
+    <div id="agent-samples" class="samples"></div>
+    <label class="ask-row">Ask Mara
+      <input id="agent-input" type="text" maxlength="280" placeholder="How many CHIPS do I have?">
+    </label>
+    <button id="agent-send" type="button">Send</button>
+    <details class="settings">
+      <summary>⚙️ AI model settings</summary>
+      <p class="hint">By default this site pays for Mara's answers through Firebase AI Logic (Gemini) — no key needed. Or bring your own key for an OpenAI-compatible provider: the key stays in your browser and is sent only to that provider, never to this site or any peer site.</p>
+      <label>Provider URL <input id="agent-provider" type="text" inputmode="url" placeholder="https://api.openai.com/v1"></label>
+      <label>Model <input id="agent-model" type="text" placeholder="gpt-4o-mini"></label>
+      <label>API key <input id="agent-key" type="password" autocomplete="off" placeholder="sk-…"></label>
+      <button id="agent-save-settings" type="button">Save and start</button>
+      <button id="agent-clear-settings" type="button">Delete saved setup</button>
+      <p id="agent-settings-status" class="hint" role="status"></p>
+    </details>
+  </section>
+
   <footer>
     <p>Virtual Crypto Slots by Sidney Bohanen, Good Lyfe Consulting. B2B slot engine demo for licensed operators — the engine is not a licence, and this demo is not a casino, not a token sale, and not legal advice. Operators need their own gambling licence, KYC/AML, and geo-blocking. See <a href="../README.md">README</a>.</p>
   </footer>
 </main>
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
+<script type="module" src="site.js"></script>
 </body>
 </html>

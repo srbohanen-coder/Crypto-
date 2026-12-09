@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,44,&H00FFFFFF,&H000000FF,&H80000000,&H00000000,0,0,0,0,100,100,0,0,1,2,0,2,60,60,130,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:10.04,0:00:17.90,Default,,0,0,0,,Every crypto casino rebuilds the same hard parts —\Nrandomness, payouts, bankroll.
+Dialogue: 0,0:00:17.90,0:00:25.83,Default,,0,0,0,,Players don't trust black-box outcomes.
+Dialogue: 0,0:00:25.83,0:00:28.73,Default,,0,0,0,,The bet locks before the reveal —\Nanyone can verify the spin.
+Dialogue: 0,0:00:28.73,0:00:39.33,Default,,0,0,0,,That's the hybrid proof — same question,\Nand the app tells you where it ran.
+Dialogue: 0,0:00:39.33,0:00:50.21,Default,,0,0,0,,Collectibles are yours. Mara's prices move\Nwith stock and demand.
+Dialogue: 0,0:00:50.21,0:01:00.65,Default,,0,0,0,,A week of trading, in a minute —\Nthe economy evolves without a dev patch.
+Dialogue: 0,0:01:00.65,0:01:08.82,Default,,0,0,0,,Built with Kiro's specs, steering, and hooks.
+Dialogue: 0,0:01:08.82,0:01:20.53,Default,,0,0,0,,Play tokens only, no real money, no gambling licence needed.\NWhat would you change?

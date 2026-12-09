@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Virtual Crypto Slots — agent bridge</title>
+</head>
+<body>
+<p>Virtual Crypto Slots agent bridge. This page is loaded by other agent sites, not visited directly. It answers read-only action calls over postMessage.</p>
+<script type="module">
+import { BridgeActions } from './bridge-actions.js';
+
+// Bridge protocol (this site's own, documented here):
+// - Caller posts { type: 'crypto-slots-agent-action', id, action, args }.
+// - Bridge replies { type: 'crypto-slots-agent-action-result', id, ok, result | reason }.
+// - A 'crypto-slots-agent-ping' gets { type: 'crypto-slots-agent-bridge', actions: [names] }.
+// Only the three read actions in bridge-actions.js are answered. Writes are
+// never shared: a partner site cannot spin, sell, or fast-forward here.
+const actions = new Map(BridgeActions.list().map((a) => [a.name, a]));
+window.addEventListener('message', async (event) => {
+  const msg = event.data || {};
+  if (msg.type === 'crypto-slots-agent-ping') {
+    event.source.postMessage({ type: 'crypto-slots-agent-bridge', actions: [...actions.keys()] }, event.origin);
+    return;
+  }
+  if (msg.type !== 'crypto-slots-agent-action') return;
+  const def = actions.get(msg.action);
+  if (!def) {
+    event.source.postMessage({ type: 'crypto-slots-agent-action-result', id: msg.id, ok: false, reason: `Action not shared: ${msg.action}.` }, event.origin);
+    return;
+  }
+  try {
+    const result = await def.execute(msg.args || {});
+    event.source.postMessage({ type: 'crypto-slots-agent-action-result', id: msg.id, ok: true, result }, event.origin);
+  } catch (err) {
+    event.source.postMessage({ type: 'crypto-slots-agent-action-result', id: msg.id, ok: false, reason: String(err && err.message ? err.message : err) }, event.origin);
+  }
+});
+</script>
+</body>
+</html>

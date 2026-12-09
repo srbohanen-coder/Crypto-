@@ -1,0 +1,8 @@
+1
+00:00:00,000 --> 00:00:04,080
+Collectibles are yours.
+
+2
+00:00:04,080 --> 00:00:10,000
+Marus prices, move with stock and demand.
+

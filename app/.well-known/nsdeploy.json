@@ -1,0 +1,16 @@
+{
+  "protocol": "nsdeploy/v1",
+  "site": {
+    "name": "Virtual Crypto Slots",
+    "description": "Play-tokens-only demo slot machine with a provably-fair engine and Mara, an AI merchant. No real money.",
+    "url": "./",
+    "networks": [
+      {
+        "name": "crypto_slots",
+        "front_man": "mara",
+        "hocon": "./crypto_slots.network.json",
+        "description": "Ask Mara about your balance and her prices, spin the demo slots, sell collectibles, and verify any spin was fair. Play tokens only — no real money."
+      }
+    ]
+  }
+}

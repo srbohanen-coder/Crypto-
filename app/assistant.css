@@ -1,0 +1,24 @@
+/* Assistant section — matches the site's dark casino theme. */
+.assistant { background: #1e1033; border: 1px solid #3d2a6b; border-radius: 12px; padding: 12px; margin: 12px 0; }
+.assistant h2 { margin: 4px 0 8px; font-size: 1.2rem; }
+.chat { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; max-height: 320px; overflow: auto; }
+.agent-msg { padding: 10px 12px; border-radius: 10px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.agent-msg.user { background: #2a1850; border: 1px solid #6b4fc4; margin-left: 12%; }
+.agent-msg.bot { background: #0d0618; border: 1px solid #3d2a6b; margin-right: 12%; }
+.samples { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.agent-sample { font-size: .85rem; padding: 6px 10px; min-height: 32px; border-radius: 999px; background: #2a1850; border-color: #6b4fc4; }
+.agent-trace { font-size: .8rem; color: #b9a8e0; }
+.agent-trace summary { cursor: pointer; }
+.agent-consent { background: #2a1850; border: 1px solid #ffd700; border-radius: 10px; padding: 10px 12px; }
+.agent-consent p { margin: 4px 0; }
+.settings { margin-top: 12px; }
+.settings summary { cursor: pointer; font-weight: 600; }
+.settings label { display: block; margin: 8px 0; font-size: .9rem; }
+.settings input[type="text"], .settings input[type="password"] { width: 100%; margin-top: 4px; }
+dialog.assistant-review { background: #1e1033; color: #f5efff; border: 1px solid #ffd700; border-radius: 12px; padding: 16px; max-width: 480px; }
+dialog.assistant-review h2 { margin-top: 0; }
+dialog.assistant-review dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 12px 0; }
+dialog.assistant-review dt { color: #b9a8e0; }
+dialog.assistant-review dd { margin: 0; }
+dialog.assistant-review pre { font-size: .8rem; white-space: pre-wrap; word-break: break-all; }
+dialog.assistant-review button { margin: 6px 6px 0 0; }
