@@ -155,20 +155,23 @@ function validateArgs(schema, args) {
 // converts to and from Gemini's function-call parts.
 // ---------------------------------------------------------------------------
 
-// Gemini function declarations accept only a subset of JSON Schema.
-// `additionalProperties` (used by the site's tool schemas to forbid extra
-// args) is rejected by the Vertex AI endpoint with "Unknown name
-// 'additionalProperties' at 'tools[0].function_declarations[N].parameters'",
-// which broke Mara's live answers on the deployed site (Dec 9, 2026).
-// Strip it recursively before sending. The runtime's own arg validation
-// still enforces it, and the OpenAI adapter keeps the full schema.
-function stripUnsupportedSchemaFields(schema) {
-  if (Array.isArray(schema)) return schema.map(stripUnsupportedSchemaFields);
+// Gemini function declarations accept only a subset of JSON Schema, and the
+// Vertex AI endpoint validates it strictly:
+// - `additionalProperties` (used by the site's tool schemas to forbid extra
+//   args) is rejected with "Unknown name 'additionalProperties'".
+// - `enum` entries must be strings: the numeric bet options (1, 5, 10, 25,
+//   50, 100) were rejected with "...enum[4] (TYPE_STRING), 50".
+// Both broke Mara's live answers on the deployed site (Dec 9, 2026).
+// Sanitize recursively before sending. The runtime's own arg validation
+// still enforces the original schemas, and the OpenAI adapter keeps them.
+function sanitizeGeminiSchema(schema) {
+  if (Array.isArray(schema)) return schema.map(sanitizeGeminiSchema);
   if (schema && typeof schema === 'object') {
     const out = {};
     for (const [key, value] of Object.entries(schema)) {
       if (key === 'additionalProperties') continue;
-      out[key] = stripUnsupportedSchemaFields(value);
+      if (key === 'enum' && Array.isArray(value)) { out[key] = value.map((v) => String(v)); continue; }
+      out[key] = sanitizeGeminiSchema(value);
     }
     return out;
   }
@@ -184,7 +187,7 @@ async function callFirebase({ model, systemInstruction, messages, tools }) {
   const ai = getAI(callFirebase._app, { backend: new GoogleAIBackend() });
   const functionDeclarations = tools.map((t) => ({
     name: t.name, description: t.description,
-    parameters: stripUnsupportedSchemaFields(t.parameters),
+    parameters: sanitizeGeminiSchema(t.parameters),
   }));
   const genModel = getGenerativeModel(ai, {
     model,
@@ -339,6 +342,24 @@ async function runAgent(engine, agentName, request, depth = 0) {
   return { text: `${pendingText}I have done as much as I can in one go — please ask again.`, trace: engine.trace };
 }
 
+// The Gemini adapter sends enum entries as strings (the endpoint requires
+// it), so the model may return numeric args as strings ("25" for a bet).
+// Coerce those back to numbers using the action's own schema, before
+// validation and execution. Harmless for the OpenAI path, which returns
+// numbers already.
+function coerceArgs(schema, args) {
+  if (!args || typeof args !== 'object' || Array.isArray(args)) return args || {};
+  const out = { ...args };
+  for (const [key, rule] of Object.entries(schema.properties || {})) {
+    const value = out[key];
+    if (typeof value === 'string' && (rule.type === 'integer' || rule.type === 'number')) {
+      const num = Number(value);
+      if (value.trim() !== '' && Number.isFinite(num) && (rule.type === 'number' || Number.isInteger(num))) out[key] = num;
+    }
+  }
+  return out;
+}
+
 async function dispatchTool(engine, call, depth) {
   const { name, args } = call;
   // Delegation to another agent in this network.
@@ -355,13 +376,14 @@ async function dispatchTool(engine, call, depth) {
     const actionName = name.slice('website_'.length);
     const def = engine.registry.get(actionName);
     if (!def) return { text: `Error from tool: no such action: ${actionName}.` };
-    const check = validateArgs(def.inputSchema, args || {});
+    const coercedArgs = coerceArgs(def.inputSchema, args || {});
+    const check = validateArgs(def.inputSchema, coercedArgs);
     if (!check.ok) return { text: `Error from tool: ${check.reason}` };
     if (def.effect === 'irreversible') {
       let confirmed = false;
       try {
         confirmed = await engine.onActionConfirm([{
-          action: actionName, origin: engine.origin, effect: def.effect, arguments: args || {},
+          action: actionName, origin: engine.origin, effect: def.effect, arguments: coercedArgs,
         }]);
       } catch (err) {
         return { text: `Error from tool: ${String(err && err.message ? err.message : err)}` };
@@ -372,7 +394,7 @@ async function dispatchTool(engine, call, depth) {
       }
     }
     try {
-      const result = await def.execute(args || {});
+      const result = await def.execute(coercedArgs);
       engine.trace.push({ kind: 'tool', name, status: 'succeeded' });
       return { text: `Status "succeeded": ${JSON.stringify(result)}` };
     } catch (err) {
