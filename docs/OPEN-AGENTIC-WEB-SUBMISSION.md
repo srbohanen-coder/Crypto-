@@ -6,8 +6,8 @@ https://cognizant-agenticweb.devpost.com/
 **Deadline:** Monday, January 11, 2027, 8:00 AM PT (11:00 AM ET / 16:00 UTC)
 **Prizes:** 1st $5,000 + $1,500 Otari credits · 2nd $3,000 + $750 · 3rd $2,000 + $500
 **Project:** Virtual Crypto Slots — an open agentic website
-**Site URL (after deploy):** https://rossybohanen.github.io/Crypto-/app/
-**Repo:** https://github.com/RossyBohanen/Crypto- (public after Sidney pushes)
+**Site URL (after deploy):** https://srbohanen-coder.github.io/Crypto-/app/
+**Repo:** https://github.com/srbohanen-coder/Crypto- (public after Sidney pushes)
 **Entrant:** Sidney Bohanen (solo)
 
 ## Rules check (done Dec 8, 2026 — no gambling bar)
@@ -180,11 +180,11 @@ open agentic website | Open Agentic Web Challenge".
    (`gh` is unauthenticated here, so the push is Sidney's signed-in step.)
 2. **Enable GitHub Pages:** repo Settings → Pages → Build and deployment
    → Deploy from a branch → `main`, folder `/ (root)` → Save. The site
-   will be at `https://rossybohanen.github.io/Crypto-/app/` (the app
+   will be at `https://srbohanen-coder.github.io/Crypto-/app/` (the app
    lives in the `app/` folder, so the manifest is at `.../app/agent-manifest.json`).
 3. **Verify the live site** (run after Pages is up):
-   `curl -s -o /dev/null -w "%{http_code}\n" https://rossybohanen.github.io/Crypto-/app/agent-manifest.json`
-   `curl -sI https://rossybohanen.github.io/Crypto-/app/agent-manifest.json | grep -i access-control`
+   `curl -s -o /dev/null -w "%{http_code}\n" https://srbohanen-coder.github.io/Crypto-/app/agent-manifest.json`
+   `curl -sI https://srbohanen-coder.github.io/Crypto-/app/agent-manifest.json | grep -i access-control`
    Expect 200 and an `Access-Control-Allow-Origin: *` header — other
    agent sites need it to fetch the manifest cross-origin. If the header
    is missing, host instead on Firebase Hosting with a `headers` rule for

@@ -155,6 +155,26 @@ function validateArgs(schema, args) {
 // converts to and from Gemini's function-call parts.
 // ---------------------------------------------------------------------------
 
+// Gemini function declarations accept only a subset of JSON Schema.
+// `additionalProperties` (used by the site's tool schemas to forbid extra
+// args) is rejected by the Vertex AI endpoint with "Unknown name
+// 'additionalProperties' at 'tools[0].function_declarations[N].parameters'",
+// which broke Mara's live answers on the deployed site (Dec 9, 2026).
+// Strip it recursively before sending. The runtime's own arg validation
+// still enforces it, and the OpenAI adapter keeps the full schema.
+function stripUnsupportedSchemaFields(schema) {
+  if (Array.isArray(schema)) return schema.map(stripUnsupportedSchemaFields);
+  if (schema && typeof schema === 'object') {
+    const out = {};
+    for (const [key, value] of Object.entries(schema)) {
+      if (key === 'additionalProperties') continue;
+      out[key] = stripUnsupportedSchemaFields(value);
+    }
+    return out;
+  }
+  return schema;
+}
+
 async function callFirebase({ model, systemInstruction, messages, tools }) {
   const { initializeApp } = await import('firebase/app');
   const { getAI, getGenerativeModel, GoogleAIBackend } = await import('firebase/ai');
@@ -163,7 +183,8 @@ async function callFirebase({ model, systemInstruction, messages, tools }) {
   if (!callFirebase._app) callFirebase._app = initializeApp(firebaseConfig);
   const ai = getAI(callFirebase._app, { backend: new GoogleAIBackend() });
   const functionDeclarations = tools.map((t) => ({
-    name: t.name, description: t.description, parameters: t.parameters,
+    name: t.name, description: t.description,
+    parameters: stripUnsupportedSchemaFields(t.parameters),
   }));
   const genModel = getGenerativeModel(ai, {
     model,

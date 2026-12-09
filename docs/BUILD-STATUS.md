@@ -2,7 +2,7 @@
 
 Last verified: **Dec 8, 2026** (this run). Local clone:
 `~/workspace/crypto-slots-hackathons`, branch `main`, remote
-https://github.com/RossyBohanen/Crypto- (public, empty — only the
+https://github.com/srbohanen-coder/Crypto- (public, empty — only the
 initial NEAR prototype commit is on the remote; everything below is
 uncommitted in the local clone).
 
@@ -138,7 +138,7 @@ Untracked — earlier work:
 ## Remaining steps — Sidney's signed-in steps
 
 1. **Push to GitHub** — `git add -A && git commit && git push` to
-   https://github.com/RossyBohanen/Crypto-. `gh` is unauthenticated on
+   https://github.com/srbohanen-coder/Crypto-. `gh` is unauthenticated on
    this machine, so the push is Sidney's signed-in step. The repo URL
    is referenced in every submission draft, so nothing is submittable
    until the code is public.
