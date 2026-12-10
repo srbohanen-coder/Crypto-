@@ -342,10 +342,12 @@ async function runAgent(engine, agentName, request, depth = 0) {
       return { text: pendingText.trim() || 'I have no answer for that yet — try asking about your balance, a spin, or a collectible.', trace: engine.trace };
     }
     // One assistant message holds all of this turn's tool calls; each call
-    // then gets its own tool-result message.
+    // then gets its own tool-result message. Carry thoughtSignature through:
+    // the history builder replays it on the functionCall part (Gemini 3.x
+    // requires it), and dropping it here silently undoes that fix.
     messages.push({
       role: 'assistant', content: reply.text || '',
-      tool_calls: reply.toolCalls.map((c) => ({ id: c.id, name: c.name, args: c.args })),
+      tool_calls: reply.toolCalls.map((c) => ({ id: c.id, name: c.name, args: c.args, thoughtSignature: c.thoughtSignature })),
     });
     for (const call of reply.toolCalls) {
       const callKey = `${call.name}:${JSON.stringify(call.args)}`;
