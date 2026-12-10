@@ -204,8 +204,11 @@ async function callFirebase({ model, systemInstruction, messages, tools }) {
       });
     } else if (m.role === 'assistant') contents.push({ role: 'model', parts: [{ text: m.content || '' }] });
     else if (m.role === 'tool') {
+      // Tool results ride back as role 'user' carrying the functionResponse
+      // part: the Vertex AI generateContent endpoint rejects role 'function'
+      // (400: only 'user' and 'model' are valid roles).
       contents.push({
-        role: 'function',
+        role: 'user',
         parts: [{ functionResponse: { name: m.name, response: { result: m.content } } }],
       });
     }
