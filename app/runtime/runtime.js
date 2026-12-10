@@ -200,7 +200,13 @@ async function callFirebase({ model, systemInstruction, messages, tools }) {
     else if (m.role === 'assistant' && m.tool_calls) {
       contents.push({
         role: 'model',
-        parts: m.tool_calls.map((c) => ({ functionCall: { name: c.name, args: c.args } })),
+        // Replay each functionCall with the thoughtSignature the model
+        // returned for it: Gemini 3.x requires it on functionCall parts.
+        parts: m.tool_calls.map((c) => {
+          const part = { functionCall: { name: c.name, args: c.args } };
+          if (c.thoughtSignature) part.thoughtSignature = c.thoughtSignature;
+          return part;
+        }),
       });
     } else if (m.role === 'assistant') contents.push({ role: 'model', parts: [{ text: m.content || '' }] });
     else if (m.role === 'tool') {
@@ -216,9 +222,19 @@ async function callFirebase({ model, systemInstruction, messages, tools }) {
   const result = await genModel.generateContent({ contents });
   const response = result.response;
   const calls = typeof response.functionCalls === 'function' ? response.functionCalls() : [];
+  // functionCalls() returns only {name, args} and drops the thoughtSignature
+  // the model attaches to each functionCall part. Read the signatures from
+  // the raw candidate parts (same order as the calls) so they can be replayed.
+  const signatures = [];
+  try {
+    const rawParts = (response.candidates && response.candidates[0] && response.candidates[0].content && response.candidates[0].content.parts) || [];
+    for (const p of rawParts) {
+      if (p && p.functionCall && typeof p.thoughtSignature === 'string') signatures.push(p.thoughtSignature);
+    }
+  } catch { /* no signatures available; the server may still reject the replay */ }
   return {
     text: typeof response.text === 'function' ? response.text() : '',
-    toolCalls: (calls || []).map((c, i) => ({ id: `fb-${Date.now()}-${i}`, name: c.name, args: c.args || {} })),
+    toolCalls: (calls || []).map((c, i) => ({ id: `fb-${Date.now()}-${i}`, name: c.name, args: c.args || {}, thoughtSignature: signatures[i] || undefined })),
   };
 }
 
