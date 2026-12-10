@@ -115,6 +115,17 @@ During the submission period it was significantly updated:
   20-test Node suite plus a conformance checker
   (`scripts/check-conformance.mjs`). The slot engine, payout math, and
   Mara's merchant behavior are unchanged.
+- **Dec 9, 2026 — Mara verified live in a browser (evening):** the
+  site-paid Firebase model answers from live game state — "You have
+  1,000 CHIPS in your demo balance" — and an agent-initiated spin shows
+  the confirmation dialog with the exact bet (25 CHIPS) and balance
+  (1,000 CHIPS) before anything runs. Fixes made the same evening:
+  model moved to `gemini-3.5-flash-lite` after `gemini-2.5-flash` was
+  retired by Google (404); tool results now ride back as role `user`
+  (Vertex AI rejects role `function`); the model's `thoughtSignature`
+  is preserved and replayed on function-call parts (required by
+  Gemini 3.x). Verified live at
+  https://srbohanen-coder.github.io/Crypto-/app/ with screenshots.
 
 ### Screenshots checklist (take after deploy, from the live site)
 
@@ -206,20 +217,21 @@ open agentic website | Open Agentic Web Challenge".
   its files may not be run, copied, or installed here. `runtime/runtime.js`
   was therefore written from the MVP spec text (§3.1) for this site. It
   passes the local conformance checks and the 20-test Node suite
-  (including the agent loop against a scripted model), but it has not
-  been exercised against a live model in a browser. Before submitting,
-  Sidney should open the live site, ask Mara two questions, and confirm
-  she answers — with the site-paid Firebase model (no key needed) — and
-  that a spin confirmation dialog appears. If the live loop misbehaves,
-  the fallback is to regenerate the canonical files with the skill's
-  `build_network.mjs` on a machine where the spec repo can be used.
+  (including the agent loop against a scripted model), and on Dec 9,
+  2026 it was exercised against the live model in a browser on the
+  live site — Mara answered from live game state and the spin
+  confirmation dialog appeared.
 - **No partner site is linked yet.** `allowed_peers` is empty and the
   peer policy is closed. The runtime supports peer calls (consent card +
   manifest fetch + local execution), but no second agentic site exists to
   call. The bridge shares reads only.
-- **No live-model browser test was possible from here.** The Firebase
-  model call runs in the visitor's browser against the site's Firebase
-  project; it was verified by code inspection and by the mock-model
-  tests, not by a live browser run.
-- **Nothing was pushed or deployed.** Push, Pages, video, registration,
-  and submission are all Sidney's steps (see above).
+- **Live-model browser test — done Dec 9, 2026, 11:20 PM EST.** Mara
+  answered from live game state and the spin confirmation dialog
+  appeared, on the live GitHub Pages site, with the site-paid Firebase
+  model (no visitor key). See the Dec 9 entry under Significant updates
+  above.
+- **Pushed and deployed Dec 9, 2026.** Code is on
+  `srbohanen-coder/Crypto-` (main), GitHub Pages is live at
+  https://srbohanen-coder.github.io/Crypto-/app/, and the demo video is
+  Public on YouTube (https://youtu.be/WeWj-1d92LI). Submission is the
+  remaining step.
