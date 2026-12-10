@@ -42,7 +42,7 @@ Sidney chose to rebuild for the **Open Agentic Web Challenge 2027**
 - **What was built (in place in `app/`, engine untouched):**
   - `crypto_slots.hocon` (source) + `crypto_slots.network.json`
     (resolved): network `crypto_slots`, front agent `mara`, specialist
-    `fairness_auditor`, `max_steps` 12, model hint `gemini-2.5-flash`,
+    `fairness_auditor`, `max_steps` 12, model hint `gemini-3.5-flash-lite`,
     5 sample queries (one is a must-decline: cashing out CHIPS).
   - `agent-manifest.json` (publisher-funded Firebase AI Logic default
     router; BYOK to any OpenAI-compatible provider; peer policy closed,
